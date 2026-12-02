@@ -1,0 +1,11 @@
+services:
+  deadlinebuddy:
+    build: .
+    container_name: deadlinebuddy
+    restart: always          # auto-restart after crash / EC2 reboot
+    env_file: .env           # TELEGRAM_BOT_TOKEN, GEMINI_API_KEY
+    volumes:
+      - botdata:/data        # SQLite persists here
+
+volumes:
+  botdata:
